@@ -6,15 +6,20 @@ on:
     paths:
       - '_notebooks/*.ipynb'
 
+permissions:
+  contents: read
+
 jobs:
   convert-notebook:
+    permissions:
+      contents: write
     if: contains(join(github.event.commits.*.message), '/sync')
     runs-on: ubuntu-latest
     steps:
     - name: Copy Repository Contents
-      uses: actions/checkout@master
+      uses: actions/checkout@61b9e3751b92087fd0b06925ba6dd6314e06f089 # master
 
-    - uses: actions/setup-python@v1
+    - uses: actions/setup-python@0f07f7f756721ebd886c2462646a35f78a8bc4de # v1
       with:
         python-version: '3.6'
         architecture: 'x64'
